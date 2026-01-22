@@ -232,6 +232,24 @@ linux:  ## Linux builds a linux binary compatible with the source platform
 	@mkdir -p ./pkg/bin/linux_$(GOARCH)
 	CGO_ENABLED=0 GOOS=linux GOARCH=$(GOARCH) go build -o ./pkg/bin/linux_$(GOARCH) -ldflags "$(GOLDFLAGS)" -tags "$(GOTAGS)"
 
+linux-amd64:  ## Linux builds a linux binary compatible with the source platform
+	@mkdir -p ./pkg/bin/linux_amd64
+	CGO_ENABLED=0 GOOS=linux GOARCH=amd64 go build -o ./pkg/bin/linux_amd64 -ldflags "$(GOLDFLAGS)" -tags "$(GOTAGS)"
+	#CGO_ENABLED=0 GOOS=linux GOARCH=amd64 go install -ldflags "$(GOLDFLAGS)" -tags "$(GOTAGS)"
+	#cp ${MAIN_GOPATH}/bin/consul ./bin/consul_amd64
+
+linux-arm64:  ## Linux builds a linux binary compatible with the source platform
+	@mkdir -p ./pkg/bin/linux_arm64
+	CGO_ENABLED=0 GOOS=linux GOARCH=arm64 go build -o ./pkg/bin/linux_arm64 -ldflags "$(GOLDFLAGS)" -tags "$(GOTAGS)"
+	#  CGO_ENABLED=0 GOOS=linux GOARCH=arm64 go install -ldflags "$(GOLDFLAGS)" -tags "$(GOTAGS)"
+	# cp ${MAIN_GOPATH}/bin/consul ./bin/consul_arm64
+
+linux-loong64:  ## Linux builds a linux binary compatible with the source platform
+	@mkdir -p ./pkg/bin/linux_long
+	CGO_ENABLED=0 GOOS=linux GOARCH=loong64 go build -o ./pkg/bin/linux_long -ldflags "$(GOLDFLAGS)" -tags "$(GOTAGS)"
+	#CGO_ENABLED=0 GOOS=linux GOARCH=loong64 go install -ldflags "$(GOLDFLAGS)" -tags "$(GOTAGS)"
+	# cp ${MAIN_GOPATH}/bin/consul ./bin/consul_loong64
+
 .PHONY: go-mod-tidy
 go-mod-tidy: $(foreach mod,$(GO_MODULES),go-mod-tidy/$(mod)) ## Run go mod tidy in every module
 
